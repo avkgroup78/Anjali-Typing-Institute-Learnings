@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Anjali Computer Typing Institute — MSCE Pune GCC-TBC &amp; Shorthand Training</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --primary-hover: #0e172c;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --secondary-container: #e4ede9;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Semantic & Focus */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+      --focus-on-dark: #e6cfa3;
+      --map-grid-line: rgba(176, 141, 87, 0.16);
+      --map-ring-fill: rgba(20, 33, 61, 0.05);
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 3vw, 3.6rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape (2px Charter corners) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-thin: 1px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+    }
+
+    .container * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .title-band :focus-visible {
+      outline: 2px solid var(--focus-on-dark);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      margin: 0;
+      letter-spacing: -0.01em;
+      line-height: 1.12;
+    }
+    h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    p { margin: 0; max-width: 65ch; }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Navigation bar inside top band */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 45%, var(--primary));
+    }
+    .nav-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid transparent;
+      color: color-mix(in srgb, var(--on-primary) 86%, var(--primary));
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: var(--space-sm) var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-btn:hover {
+      color: var(--on-primary);
+      border-bottom-color: var(--outline);
+    }
+
+    /* 1. Navy Title Band (Hero) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding-bottom: var(--space-2xl);
+    }
+    .hero-inner {
+      padding-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      margin-bottom: var(--space-md);
+    }
+    .title-band h1 {
+      font-size: var(--display-size);
+      color: var(--on-primary);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--brass-thin);
+    }
+    .title-band .lede {
+      margin-top: var(--space-md);
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: color-mix(in srgb, var(--on-primary) 88%, var(--primary));
+      max-width: 60ch;
+    }
+    .hero-summary {
+      margin-top: var(--space-md);
+      font-size: var(--body-size);
+      color: color-mix(in srgb, var(--on-primary) 76%, var(--primary));
+      max-width: 58ch;
+    }
+    .hero-actions {
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.7rem 1.35rem;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-gold {
+      background: var(--outline);
+      color: var(--primary);
+      border: 1px solid var(--outline);
+      font-weight: 600;
+    }
+    .btn-gold:hover {
+      background: color-mix(in srgb, var(--outline) 82%, var(--on-primary));
+      border-color: color-mix(in srgb, var(--outline) 82%, var(--on-primary));
+    }
+    .btn-outline-light {
+      background: transparent;
+      color: var(--on-primary);
+      border: 1px solid color-mix(in srgb, var(--on-primary) 55%, var(--primary));
+    }
+    .btn-outline-light:hover {
+      background: color-mix(in srgb, var(--on-primary) 10%, var(--primary));
+      border-color: var(--outline);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      font-size: 0.875rem;
+    }
+
+    /* Hero side charter plaque */
+    .hero-plaque {
+      background: color-mix(in srgb, var(--on-primary) 5%, var(--primary));
+      border-top: var(--brass-rule);
+      border-left: 1px solid color-mix(in srgb, var(--outline) 35%, var(--primary));
+      border-right: 1px solid color-mix(in srgb, var(--outline) 35%, var(--primary));
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 35%, var(--primary));
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .plaque-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 28%, var(--primary));
+    }
+    .plaque-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .plaque-row:first-of-type { padding-top: var(--space-sm); }
+    .plaque-label {
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: color-mix(in srgb, var(--on-primary) 72%, var(--primary));
+    }
+    .plaque-val {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      color: color-mix(in srgb, var(--outline) 80%, var(--on-primary));
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Key Figures Strip */
+    .figures-band {
+      margin-top: var(--space-xl);
+    }
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      margin-top: var(--space-xs);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .figure-delta.positive {
+      color: var(--secondary);
+    }
+
+    /* Section Architecture */
+    .page-section {
+      padding: var(--space-2xl) 0 0;
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-head h2 {
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      max-width: 28ch;
+      margin-top: var(--space-xs);
+    }
+    .section-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      max-width: 44ch;
+    }
+
+    /* Squared Charter Tag */
+    .stamp-tag {
+      display: inline-block;
+      border: var(--brass-thin);
+      background: transparent;
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .stamp-tag.green {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--secondary-container);
+    }
+
+    /* 2. Courses Offered (3-Column Layout) */
+    .courses-wrapper {
+      container-type: inline-size;
+    }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .course-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .course-card h3 {
+      font-size: var(--subhead-size);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .course-desc {
+      font-size: 0.96875rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-md);
+    }
+    .course-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: var(--hairline);
+    }
+    .course-list li {
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .course-bullet {
+      color: var(--tertiary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .course-footer {
+      padding-top: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .course-meta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Exam Pattern Ledger (Companion Panel) */
+    .ledger-panel {
+      margin-top: var(--space-xl);
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+    .ledger-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .ledger-body {
+      padding-top: var(--space-lg);
+    }
+
+    /* Proportional Marks Bar */
+    .marks-bar-wrap {
+      margin-bottom: var(--space-lg);
+    }
+    .marks-bar {
+      display: flex;
+      height: 28px;
+      width: 100%;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--hairline);
+    }
+    .bar-seg-obj {
+      width: 25%;
+      background: var(--data-2);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-seg-prac {
+      width: 35%;
+      background: var(--data-3);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-seg-speed {
+      width: 40%;
+      background: var(--data-1);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .marks-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      margin-top: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      border-radius: var(--rounded);
+    }
+    .swatch-obj { background: var(--data-2); }
+    .swatch-prac { background: var(--data-3); }
+    .swatch-speed { background: var(--data-1); }
+
+    /* Charter Tables */
+    .table-scroll {
+      overflow-x: auto;
+    }
+    .charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .charter-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      border-bottom: var(--brass-thin);
+    }
+    .charter-table th.num,
+    .charter-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .charter-table tbody td {
+      padding: 0.65rem 0.9rem;
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    .charter-table tfoot td {
+      padding: 0.7rem 0.9rem;
+      border-top: var(--brass-rule);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* 3. Why Choose Us & Batch Timings */
+    .why-batch-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .pillars-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .pillar-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+    .pillar-card h3 {
+      font-size: 1.15rem;
+      margin-top: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .pillar-card p {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive 12-Batch Selector */
+    .batch-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+    .batch-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .batch-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .slot-btn {
+      text-align: left;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 68px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .slot-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .slot-btn.discount {
+      border-left: 3px solid var(--secondary);
+    }
+    .slot-btn.selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .slot-time {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .slot-note {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .slot-btn.discount .slot-note {
+      color: var(--secondary);
+    }
+    .batch-detail-bar {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--outline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .batch-detail-text {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* 4. Interactive Free Demo Booking Composer */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .form-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+    .form-fields {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .field-group input,
+    .field-group select {
+      font-family: inherit;
+      font-size: 0.95rem;
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .field-group select {
+      padding-right: 2rem;
+    }
+    .field-group input:focus,
+    .field-group select:focus {
+      border-color: var(--primary);
+    }
+
+    .wa-preview-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      color: var(--on-surface);
+      margin: var(--space-md) 0;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .inline-status {
+      margin-top: var(--space-sm);
+      min-height: 1.4em;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .inline-status.error {
+      color: var(--error);
+    }
+    .policy-note {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* 5. Location & Footer Section */
+    .footer-band {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-2xl);
+      padding-bottom: var(--space-2xl);
+      border-top: var(--brass-rule);
+      background: var(--surface-container-low);
+    }
+    .location-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .contact-cards {
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .contact-item {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .contact-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .contact-role {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .contact-phone {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+    .address-block {
+      padding: var(--space-md) 0;
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+    }
+    .address-block p {
+      margin-top: var(--space-xs);
+      color: var(--on-surface);
+      font-size: 0.96875rem;
+    }
+    .landmark-list {
+      margin-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .landmark-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .landmark-btn:hover,
+    .landmark-btn.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Map container (Pattern 8 paper-grid schematic) */
+    .map-frame {
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    #institute-map {
+      height: 390px;
+      min-height: 390px;
+      width: 100%;
+      background-color: var(--background);
+      background-image:
+        linear-gradient(var(--map-grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--map-grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .leaflet-container {
+      background-color: var(--background);
+      font-family: var(--font-body);
+    }
+    .map-caption {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--hairline);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.825rem;
+      color: var(--on-surface-variant);
+    }
+
+    .colophon {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container & Responsive Media Queries */
+    @container (max-width: 860px) {
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-inner,
+      .why-batch-grid,
+      .demo-grid,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 var(--space-md);
+      }
+      .field-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .title-band {
+        padding-bottom: var(--space-xl);
+      }
+      #institute-map {
+        height: 320px;
+        min-height: 320px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-band">
+    <div class="container">
+      <nav class="top-nav" aria-label="Section navigation">
+        <span class="nav-code">MSCE Pune Code: 214150272725 · Valid to 31 Dec 2035</span>
+        <div class="nav-links">
+          <button type="button" class="nav-btn" onclick="scrollToSection('courses')">Courses</button>
+          <button type="button" class="nav-btn" onclick="scrollToSection('timings')">Batches</button>
+          <button type="button" class="nav-btn" onclick="scrollToSection('demo-booking')">Free Demo</button>
+          <button type="button" class="nav-btn" onclick="scrollToSection('location')">Location &amp; Map</button>
+        </div>
+      </nav>
+
+      <div class="hero-inner">
+        <div>
+          <p class="hero-kicker">Pune Region · Sant Tukaram Nagar, Vallabhnagar, Pimpri</p>
+          <h1>Anjali Computer Typing Institute</h1>
+          <p class="lede">Govt. Recognized MSCE Pune GCC-TBC Computer Typing &amp; Shorthand Training Center (Institute Code: 214150272725)</p>
+          <p class="hero-summary">
+            Structured, exam-accurate practical training in English, Marathi, and Hindi typing alongside English and Marathi stenography. Dedicated computer workstations, daily speed drills, and twelve hourly batches from 8:00 AM to 8:00 PM.
+          </p>
+          <div class="hero-actions">
+            <button type="button" id="btn-hero-demo" class="btn btn-gold" onclick="openWhatsAppDemo()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              Book Free Demo on WhatsApp
+            </button>
+            <button type="button" class="btn btn-outline-light" onclick="scrollToSection('timings')">
+              View 12 Hourly Batches
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-plaque" aria-label="Institute credentials">
+          <p class="hero-kicker" style="margin-bottom: var(--space-xs);">Charter &amp; Admissions Desk</p>
+          <div class="plaque-row">
+            <span class="plaque-label">Proprietor</span>
+            <span class="plaque-val">Mrs. Anjali Kadam</span>
+          </div>
+          <div class="plaque-row">
+            <span class="plaque-label">Admissions &amp; WhatsApp</span>
+            <span class="plaque-val">Ajay Kadam · +91 9730033471</span>
+          </div>
+          <div class="plaque-row">
+            <span class="plaque-label">Academic Coordinator</span>
+            <span class="plaque-val">Pallavi Bhujbal · +91 9604137463</span>
+          </div>
+          <div class="plaque-row">
+            <span class="plaque-label">Govt. Recognition</span>
+            <span class="plaque-val">10 Years (Thru 31 Dec 2035)</span>
+          </div>
+          <div class="plaque-row">
+            <span class="plaque-label">Afternoon Fee Offer</span>
+            <span class="plaque-val">12:00 PM – 4:00 PM Batches</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Key Figures Statement Row -->
+    <section class="figures-band" aria-label="Institute headline metrics">
+      <div class="container">
+        <div class="figures-grid">
+          <div class="figure-card">
+            <div class="figure-label">MSCE Recognition</div>
+            <div class="figure-value tabular">31 Dec 2035</div>
+            <div class="figure-delta positive">10-Year Pune Region Validity</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Daily Lab Hours</div>
+            <div class="figure-value tabular">12 Batches</div>
+            <div class="figure-delta">8:00 AM – 8:00 PM (1 hr each)</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Workstation Ratio</div>
+            <div class="figure-value tabular">1 : 1 PC</div>
+            <div class="figure-delta">Dedicated student workstation</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Afternoon Concession</div>
+            <div class="figure-value tabular">12 – 4 PM</div>
+            <div class="figure-delta positive">Special discount on 4 slots</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Courses Offered (3-Column Layout) -->
+    <section id="courses" class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Academic Programmes</p>
+            <h2>Three pathways built for MSCE Pune examinations and government recruitment</h2>
+          </div>
+          <p class="section-note">
+            Every pathway combines structured keyboard posture, official MSCE exam-pattern formatting, and weekly net-speed evaluations.
+          </p>
+        </div>
+
+        <div class="courses-wrapper">
+          <div class="courses-grid">
+            <!-- Column 1 -->
+            <article class="course-card">
+              <div>
+                <span class="stamp-tag">30, 40 &amp; 50 WPM</span>
+                <h3>GCC-TBC Computer Typing</h3>
+                <p class="course-desc">
+                  English, Marathi &amp; Hindi Typing (30, 40 &amp; 50 WPM). Tailored for MPSC, Talathi, Court Clerk, and Government examination skill tests.
+                </p>
+                <ul class="course-list">
+                  <li><span class="course-bullet" aria-hidden="true">—</span><span><strong>Keyboard &amp; Font Mastery:</strong> Standard QWERTY (English) and ISM, Inscript &amp; Remington layouts (Marathi &amp; Hindi).</span></li>
+                  <li><span class="course-bullet" aria-hidden="true">—</span><span><strong>MSCE Paper Format:</strong> Business letters, tabulated statements, email drafting, objective theory, and 95%+ accuracy speed drills.</span></li>
+                  <li><span class="course-bullet" aria-hidden="true">—</span><span><strong>Target Roles:</strong> MPSC Clerk-Typist, Talathi, Zilla Parishad, and District Court skill tests.</span></li>
+                </ul>
+              </div>
+              <div class="course-footer">
+                <span class="course-meta">Subject Codes: 15–18 · 25–26 · 35–36</span>
+                <button type="button" class="btn btn-primary btn-sm" onclick="selectCourseForDemo('typing')">
+                  Select for Free Demo
+                </button>
+              </div>
+            </article>
+
+            <!-- Column 2 -->
+            <article class="course-card">
+              <div>
+                <span class="stamp-tag">60 – 130 WPM</span>
+                <h3>Computer Shorthand / Stenography</h3>
+                <p class="course-desc">
+                  English &amp; Marathi Shorthand (60–130 WPM) with daily audio dictation and computer transcription practice.
+                </p>
+                <ul class="course-list">
+                  <li><span class="course-bullet" aria-hidden="true">—</span><span><strong>Daily Audio Dictation:</strong> Progressive speed-building passages paced from 60 WPM through 80–120 WPM and 130 WPM.</span></li>
+                  <li><span class="course-bullet" aria-hidden="true">—</span><span><strong>Outline &amp; Read-Back:</strong> Clean shorthand outline construction, immediate read-back checks, and error-free transcription.</span></li>
+                  <li><span class="course-bullet" aria-hidden="true">—</span><span><strong>Recruitment Readiness:</strong> Aligned to Maharashtra Government &amp; High/District Court stenographer skill benchmarks.</span></li>
+                </ul>
+              </div>
+              <div class="course-footer">
+                <span class="course-meta">English &amp; Marathi Tracks</span>
+                <button type="button" class="btn btn-primary btn-sm" onclick="selectCourseForDemo('shorthand')">
+                  Select for Free Demo
+                </button>
+              </div>
+            </article>
+
+            <!-- Column 3 -->
+            <article class="course-card">
+              <div>
+                <span class="stamp-tag green">10th Pass to Masters</span>
+                <h3>Student Career Plan (10th Pass to M.Com/Masters)</h3>
+                <p class="course-desc">
+                  Early career guidance with flexible 1-hour batches alongside school or college studies to earn government certificates on time.
+                </p>
+                <ul class="course-list">
+                  <li><span class="course-bullet" aria-hidden="true">—</span><span><strong>Zero Timetable Clash:</strong> Pick any 1-hour slot between 8:00 AM and 8:00 PM around lectures and tuition classes.</span></li>
+                  <li><span class="course-bullet" aria-hidden="true">—</span><span><strong>Prerequisite Sequencing:</strong> Complete 30 WPM early so you qualify on time for 40 WPM and 50 WPM MSCE tiers.</span></li>
+                  <li><span class="course-bullet" aria-hidden="true">—</span><span><strong>Deadline Protection:</strong> Hold verified MSCE certificates before graduate recruitment forms open.</span></li>
+                </ul>
+              </div>
+              <div class="course-footer">
+                <span class="course-meta">Flexible 1-Hr Daily Slots</span>
+                <button type="button" class="btn btn-primary btn-sm" onclick="selectCourseForDemo('career')">
+                  Select for Free Demo
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Interactive MSCE Pune Exam Pattern & Jan 2027 Schedule Ledger -->
+        <div class="ledger-panel" aria-label="MSCE Pune GCC-TBC reference guide">
+          <div class="ledger-header">
+            <div>
+              <p class="kicker">MSCE Pune Examination Reference</p>
+              <h3>Official Pattern, Subject Codes &amp; January 2027 Schedule</h3>
+            </div>
+            <div class="tab-row" role="tablist" aria-label="Reference views">
+              <button type="button" id="tab-pattern" class="tab-btn active" role="tab" aria-selected="true" onclick="switchReferenceTab('pattern')">30/40 WPM Marks Split</button>
+              <button type="button" id="tab-codes" class="tab-btn" role="tab" aria-selected="false" onclick="switchReferenceTab('codes')">Subject Codes &amp; Eligibility</button>
+              <button type="button" id="tab-jan2027" class="tab-btn" role="tab" aria-selected="false" onclick="switchReferenceTab('jan2027')">Jan 2027 Exam Dates</button>
+            </div>
+          </div>
+
+          <div id="ref-panel-pattern" class="ledger-body">
+            <p style="margin-bottom: var(--space-md); color: var(--on-surface-variant);">
+              For <strong>GCC-TBC 30 &amp; 40 WPM</strong> (English, Marathi, and Hindi), the MSCE Pune assessment carries 100 marks across three components. Candidates must pass <strong>each component separately</strong>.
+            </p>
+            <div class="marks-bar-wrap">
+              <div class="marks-bar" aria-label="100 marks distribution: 25 objective, 35 practical, 40 speed">
+                <div class="bar-seg-obj">25 Obj</div>
+                <div class="bar-seg-prac">35 Prac</div>
+                <div class="bar-seg-speed">40 Speed</div>
+              </div>
+              <div class="marks-legend">
+                <span class="legend-item"><span class="legend-swatch swatch-obj"></span>Objective Theory (Pass: 10 / 25)</span>
+                <span class="legend-item"><span class="legend-swatch swatch-prac"></span>Practical Letter &amp; Statement (Pass: 14 / 35)</span>
+                <span class="legend-item"><span class="legend-swatch swatch-speed"></span>Timed Speed Passage (Pass: 16 / 40)</span>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="charter-table">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>Skills Assessed</th>
+                    <th class="num">Maximum Marks</th>
+                    <th class="num">Minimum Pass</th>
+                    <th class="num">Pass Threshold</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Objective Paper</strong></td>
+                    <td>Computer basics, Windows, MS Word, Excel, PowerPoint &amp; Internet</td>
+                    <td class="num">25</td>
+                    <td class="num">10</td>
+                    <td class="num">40%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Practical Paper</strong></td>
+                    <td>Business letter, tabulated statement &amp; email formatting</td>
+                    <td class="num">35</td>
+                    <td class="num">14</td>
+                    <td class="num">40%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Speed Passage</strong></td>
+                    <td>Timed passage typing speed &amp; accuracy calculation</td>
+                    <td class="num">40</td>
+                    <td class="num">16</td>
+                    <td class="num">40%</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="2">Total GCC-TBC 30 / 40 WPM Assessment (Each section passed independently)</td>
+                    <td class="num">100</td>
+                    <td class="num">40</td>
+                    <td class="num">Separate Pass</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <p style="margin-top: var(--space-sm); font-size: 0.85rem; color: var(--on-surface-variant);">
+              Note: English 50 WPM and 60 WPM examinations follow separate MSCE Pune guidance and marking rules rather than the 30/40 WPM split above.
+            </p>
+          </div>
+
+          <div id="ref-panel-codes" class="ledger-body" hidden>
+            <div class="table-scroll">
+              <table class="charter-table">
+                <thead>
+                  <tr>
+                    <th>Language</th>
+                    <th>Speed Tier</th>
+                    <th class="num">MSCE Subject Code</th>
+                    <th>Precondition &amp; Scope</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>English</strong></td>
+                    <td>30 WPM</td>
+                    <td class="num">15</td>
+                    <td>Entry tier · QWERTY touch typing</td>
+                  </tr>
+                  <tr>
+                    <td><strong>English</strong></td>
+                    <td>40 WPM</td>
+                    <td class="num">16</td>
+                    <td>English 30 WPM pass required</td>
+                  </tr>
+                  <tr>
+                    <td><strong>English</strong></td>
+                    <td>50 WPM</td>
+                    <td class="num">17</td>
+                    <td>English 30 WPM pass required (higher-speed guidance)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>English</strong></td>
+                    <td>60 WPM</td>
+                    <td class="num">18</td>
+                    <td>English 30 WPM pass required (advanced MSCE tier)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Marathi</strong></td>
+                    <td>30 WPM</td>
+                    <td class="num">25</td>
+                    <td>ISM / Inscript / Remington · MPSC &amp; Talathi essential</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Marathi</strong></td>
+                    <td>40 WPM</td>
+                    <td class="num">26</td>
+                    <td>Marathi 30 WPM pass required</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hindi</strong></td>
+                    <td>30 WPM</td>
+                    <td class="num">35</td>
+                    <td>ISM / Inscript / Remington</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hindi</strong></td>
+                    <td>40 WPM</td>
+                    <td class="num">36</td>
+                    <td>Hindi 30 WPM pass required</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="ref-panel-jan2027" class="ledger-body" hidden>
+            <p style="margin-bottom: var(--space-md); color: var(--on-surface-variant);">
+              Published <strong>MSCE Pune January 2027 GCC-TBC Examination Timetable</strong> for upcoming batches. Five daily examination sessions run at 9:00–10:30 AM, 11:15 AM–12:45 PM, 1:30–3:00 PM, 3:45–5:15 PM, and 5:30–7:00 PM (Reserve Session).
+            </p>
+            <div class="table-scroll">
+              <table class="charter-table">
+                <thead>
+                  <tr>
+                    <th>Examination Phase</th>
+                    <th>Exam Dates (Jan 2027)</th>
+                    <th>Mock Test Date</th>
+                    <th class="num">Batch Code Range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Phase 1: English 30 / 40 / 50 WPM</strong></td>
+                    <td>6, 7, 8, 9, 11 &amp; 12 January 2027</td>
+                    <td>Monday, 4 Jan 2027</td>
+                    <td class="num">101–105 to 601–605</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Phase 2: Marathi &amp; Hindi 30 / 40 WPM + English 60 WPM</strong></td>
+                    <td>16, 18, 19, 20 &amp; 21 January 2027</td>
+                    <td>Thursday, 14 Jan 2027</td>
+                    <td class="num">1101–1105 to 1501–1505</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Why Choose Us & 12 Batch Timings -->
+    <section id="timings" class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Why Choose Us &amp; Batch Schedule</p>
+            <h2>Recognised standards, twelve hourly slots, and one PC per learner</h2>
+          </div>
+          <p class="section-note">
+            Choose any 1-hour batch between 8:00 AM and 8:00 PM. Afternoon slots between 12:00 PM and 4:00 PM carry special fee concessions.
+          </p>
+        </div>
+
+        <div class="why-batch-grid">
+          <div class="pillars-stack">
+            <article class="pillar-card">
+              <span class="kicker">01 · Institutional Authority</span>
+              <h3>10-Year Govt. Recognition</h3>
+              <p>
+                Approved by MSCE Pune for the Pune Region (Institute Code: <strong>214150272725</strong>) with recognition valid through <strong>31 December 2035</strong>. Valid government certificates accepted across state and judicial recruitments.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <span class="kicker">02 · Flexible Scheduling</span>
+              <h3>12 Flexible Hourly Batches (8:00 AM – 8:00 PM)</h3>
+              <p>
+                Twelve structured 1-hour sessions daily, staffed across staggered Shifts A (8 AM–5 PM), C (9 AM–6 PM), and B (11 AM–8 PM) so instructors are seated five minutes before every hour. <strong>Special discounts apply on afternoon batches from 12:00 PM – 4:00 PM.</strong>
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <span class="kicker">03 · Lab Rigour</span>
+              <h3>Dedicated Lab Practice</h3>
+              <p>
+                A dedicated computer workstation is assigned to every student for the entire hour—no sharing terminals. Train on official MSCE exam-pattern software with weekly WPM speed tracking, posture correction, and regular attendance follow-ups.
+              </p>
+            </article>
+          </div>
+
+          <div class="batch-panel" aria-label="Interactive batch timetable">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <div>
+                <p class="kicker">Interactive Timetable</p>
+                <h3>Select a 1-Hour Batch Slot</h3>
+              </div>
+              <span class="stamp-tag green">12:00 PM – 4:00 PM: Fee Discount</span>
+            </div>
+
+            <div class="batch-filters" role="group" aria-label="Filter batches by time of day">
+              <button type="button" id="filter-all" class="tab-btn active" onclick="filterBatches('all')">All 12 Slots</button>
+              <button type="button" id="filter-morning" class="tab-btn" onclick="filterBatches('morning')">Morning (8–12)</button>
+              <button type="button" id="filter-afternoon" class="tab-btn" onclick="filterBatches('afternoon')">Afternoon Discount (12–4)</button>
+              <button type="button" id="filter-evening" class="tab-btn" onclick="filterBatches('evening')">Evening (4–8)</button>
+            </div>
+
+            <div id="batch-slots-grid" class="batch-slots-grid"></div>
+
+            <div id="batch-detail-bar" class="batch-detail-bar">
+              <div id="batch-detail-text" class="batch-detail-text">
+                Select any hourly batch above to inspect shift coverage or pre-fill it for your free demo.
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="useSelectedBatchForDemo()">
+                Book Selected Slot Demo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Free Demo WhatsApp Booking Composer -->
+    <section id="demo-booking" class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Free Trial Session</p>
+            <h2>Book your free demo on WhatsApp (+91 9730033471)</h2>
+          </div>
+          <p class="section-note">
+            Configure your preferred course and batch below to generate an instant WhatsApp booking note for Mr. Ajay Kadam.
+          </p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="form-card">
+            <h3 style="margin-bottom: var(--space-md);">Candidate &amp; Batch Preferences</h3>
+            <div class="form-fields">
+              <div class="field-group">
+                <label for="demo-name">Student Full Name</label>
+                <input type="text" id="demo-name" placeholder="e.g., Rohan Kulkarni" oninput="updateWhatsAppPreview()">
+              </div>
+
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="demo-course">Course Programme</label>
+                  <select id="demo-course" onchange="updateWhatsAppPreview()">
+                    <option value="GCC-TBC Computer Typing (30/40/50 WPM)">GCC-TBC Computer Typing (30/40/50 WPM)</option>
+                    <option value="Computer Shorthand / Stenography (60-130 WPM)">Computer Shorthand / Stenography (60–130 WPM)</option>
+                    <option value="Student Career Plan (10th Pass to M.Com/Masters)">Student Career Plan (10th Pass to M.Com/Masters)</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="demo-language">Language &amp; Speed Focus</label>
+                  <select id="demo-language" onchange="updateWhatsAppPreview()">
+                    <option value="English 30 / 40 WPM">English 30 / 40 WPM</option>
+                    <option value="English 50 WPM">English 50 WPM</option>
+                    <option value="Marathi 30 / 40 WPM (ISM/Inscript/Remington)">Marathi 30 / 40 WPM (ISM/Inscript/Remington)</option>
+                    <option value="Hindi 30 / 40 WPM">Hindi 30 / 40 WPM</option>
+                    <option value="English Shorthand (60-130 WPM)">English Shorthand (60–130 WPM)</option>
+                    <option value="Marathi Shorthand (60-130 WPM)">Marathi Shorthand (60–130 WPM)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="demo-batch">Preferred 1-Hour Batch</label>
+                  <select id="demo-batch" onchange="updateWhatsAppPreview()">
+                    <option value="08:00 AM – 09:00 AM (Morning)">08:00 AM – 09:00 AM (Morning)</option>
+                    <option value="09:00 AM – 10:00 AM (Morning)">09:00 AM – 10:00 AM (Morning)</option>
+                    <option value="10:00 AM – 11:00 AM (Morning)">10:00 AM – 11:00 AM (Morning)</option>
+                    <option value="11:00 AM – 12:00 PM (Morning)">11:00 AM – 12:00 PM (Morning)</option>
+                    <option value="12:00 PM – 01:00 PM (Afternoon Discount)">12:00 PM – 01:00 PM (Afternoon Discount)</option>
+                    <option value="01:00 PM – 02:00 PM (Afternoon Discount)">01:00 PM – 02:00 PM (Afternoon Discount)</option>
+                    <option value="02:00 PM – 03:00 PM (Afternoon Discount)">02:00 PM – 03:00 PM (Afternoon Discount)</option>
+                    <option value="03:00 PM – 04:00 PM (Afternoon Discount)">03:00 PM – 04:00 PM (Afternoon Discount)</option>
+                    <option value="04:00 PM – 05:00 PM (Evening)">04:00 PM – 05:00 PM (Evening)</option>
+                    <option value="05:00 PM – 06:00 PM (Evening)">05:00 PM – 06:00 PM (Evening)</option>
+                    <option value="06:00 PM – 07:00 PM (Evening)">06:00 PM – 07:00 PM (Evening)</option>
+                    <option value="07:00 PM – 08:00 PM (Evening)">07:00 PM – 08:00 PM (Evening)</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="demo-stage">Current Academic Stage</label>
+                  <select id="demo-stage" onchange="updateWhatsAppPreview()">
+                    <option value="10th Pass / SSC Student">10th Pass / SSC Student</option>
+                    <option value="12th Pass / HSC Student">12th Pass / HSC Student</option>
+                    <option value="Undergraduate (B.A. / B.Com / B.Sc)">Undergraduate (B.A. / B.Com / B.Sc)</option>
+                    <option value="M.Com / Masters Student">M.Com / Masters Student</option>
+                    <option value="MPSC / Talathi / Court Exam Aspirant">MPSC / Talathi / Court Exam Aspirant</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="policy-note">
+              <strong>Admissions &amp; Fee Transparency:</strong> Standard institute course tuition is tracked at ₹6,000 per subject (Cash or Online modes), separate from official MSCE Pune examination registration fees (typically ₹1,100 per subject). Fee receipts must be signed by Mr. Ajay Kadam prior to board hall-ticket issuance.
+            </div>
+          </div>
+
+          <div class="form-card">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <div>
+                <p class="kicker">WhatsApp Message Ready</p>
+                <h3>Send to +91 9730033471</h3>
+              </div>
+              <span class="stamp-tag">Ajay Kadam · Admissions</span>
+            </div>
+
+            <div id="wa-preview" class="wa-preview-box" aria-live="polite"></div>
+
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" onclick="copyWhatsAppMessage()">
+                Copy WhatsApp Booking Message
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="copyPhoneNumber('+91 9730033471', 'wa-status')">
+                Copy +91 9730033471
+              </button>
+            </div>
+            <div id="wa-status" class="inline-status" role="status" aria-live="polite"></div>
+
+            <div class="policy-note">
+              Open WhatsApp on your phone, paste this message to <strong>+91 9730033471</strong> (Mr. Ajay Kadam), or speak with Ms. Pallavi Bhujbal on <strong>+91 9604137463</strong> for batch availability.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Location & Contact Footer Section -->
+  <footer id="location" class="footer-band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Location &amp; Contact Desk</p>
+          <h2>Sant Tukaram Nagar, Vallabhnagar, Pimpri, Pune – 411018</h2>
+        </div>
+        <p class="section-note">
+          Walk-in parent and student enquiries welcome in Marathi, Hindi, and English during daily lab hours (8:00 AM – 8:00 PM).
+        </p>
+      </div>
+
+      <div class="location-grid">
+        <div>
+          <div class="contact-cards">
+            <div class="contact-item">
+              <div>
+                <div class="contact-name">Ajay Kadam</div>
+                <div class="contact-role">Admissions, WhatsApp Demos &amp; Fee Receipt Verification</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <span class="contact-phone">+91 9730033471</span>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="copyPhoneNumber('+91 9730033471', 'contact-copy-status')">Copy</button>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div>
+                <div class="contact-name">Pallavi Bhujbal</div>
+                <div class="contact-role">Batch Coordination &amp; Student Enquiries</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <span class="contact-phone">+91 9604137463</span>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="copyPhoneNumber('+91 9604137463', 'contact-copy-status')">Copy</button>
+              </div>
+            </div>
+          </div>
+          <div id="contact-copy-status" class="inline-status" style="margin-bottom: var(--space-sm);" role="status" aria-live="polite"></div>
+
+          <div class="address-block">
+            <span class="kicker">Registered Institute Address</span>
+            <p>
+              <strong>Anjali Computer Typing Institute</strong><br>
+              3/23, 1st Floor, Above Om Trophy House, Sahayog CHS,<br>
+              Ashok Nagari Bank Lane, Near Siddha Medical Shop &amp; Inner Vallabhnagar Bus Stand,<br>
+              Sant Tukaram Nagar, Vallabhnagar, Pimpri, Pune – 411018.
+            </p>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <span class="kicker">Highlight Nearby Landmark on Schematic</span>
+            <div class="landmark-list" role="group" aria-label="Map landmarks">
+              <button type="button" id="lm-institute" class="landmark-btn active" onclick="focusLandmark('institute')">Anjali Institute (Om Trophy House)</button>
+              <button type="button" id="lm-busstand" class="landmark-btn" onclick="focusLandmark('busstand')">Inner Vallabhnagar Bus Stand</button>
+              <button type="button" id="lm-medical" class="landmark-btn" onclick="focusLandmark('medical')">Siddha Medical Shop</button>
+              <button type="button" id="lm-bank" class="landmark-btn" onclick="focusLandmark('bank')">Ashok Nagari Bank Lane</button>
+              <button type="button" id="lm-stn" class="landmark-btn" onclick="focusLandmark('stn')">Sant Tukaram Nagar Junction</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div id="institute-map" role="region" aria-label="Interactive landmark proximity schematic for Sant Tukaram Nagar, Vallabhnagar, Pimpri"></div>
+          <div class="map-caption">
+            <span>Proximity schematic · Sant Tukaram Nagar, Vallabhnagar, Pimpri (411018)</span>
+            <span>Relative landmark layout (no street grid rendered)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="colophon">
+        <span>Anjali Computer Typing Institute · MSCE Pune Code: 214150272725 · Recognition valid through 31 December 2035.</span>
+        <span>Sources: MSCE Pune GCC-TBC Guidelines &amp; Jan 2027 Timetable, GradeTyping Exam Guide, Institute Batch &amp; Staff Records.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const BATCH_SLOTS = [
+      { id: 1, time: `08:00 AM – 09:00 AM`, period: `morning`, shift: `Shift A (8 AM–5 PM)`, discount: false, label: `Morning Slot 1` },
+      { id: 2, time: `09:00 AM – 10:00 AM`, period: `morning`, shift: `Shift A & C Coverage`, discount: false, label: `Morning Slot 2` },
+      { id: 3, time: `10:00 AM – 11:00 AM`, period: `morning`, shift: `Shift A & C Coverage`, discount: false, label: `Morning Slot 3` },
+      { id: 4, time: `11:00 AM – 12:00 PM`, period: `morning`, shift: `All Shifts Active`, discount: false, label: `Morning Slot 4` },
+      { id: 5, time: `12:00 PM – 01:00 PM`, period: `afternoon`, shift: `Shift C & B Coverage`, discount: true, label: `Afternoon Discount` },
+      { id: 6, time: `01:00 PM – 02:00 PM`, period: `afternoon`, shift: `Shift C & B Coverage`, discount: true, label: `Afternoon Discount` },
+      { id: 7, time: `02:00 PM – 03:00 PM`, period: `afternoon`, shift: `Shift C & B Coverage`, discount: true, label: `Afternoon Discount` },
+      { id: 8, time: `03:00 PM – 04:00 PM`, period: `afternoon`, shift: `Shift C & B Coverage`, discount: true, label: `Afternoon Discount` },
+      { id: 9, time: `04:00 PM – 05:00 PM`, period: `evening`, shift: `Shift A, C & B Active`, discount: false, label: `Evening Slot 1` },
+      { id: 10, time: `05:00 PM – 06:00 PM`, period: `evening`, shift: `Shift C & B Coverage`, discount: false, label: `Evening Slot 2` },
+      { id: 11, time: `06:00 PM – 07:00 PM`, period: `evening`, shift: `Shift B (11 AM–8 PM)`, discount: false, label: `Evening Slot 3` },
+      { id: 12, time: `07:00 PM – 08:00 PM`, period: `evening`, shift: `Shift B (11 AM–8 PM)`, discount: false, label: `Evening Slot 4` }
+    ];
+
+    let activeBatchFilter = 'all';
+    let selectedSlotId = 5;
+    let schematicMap = null;
+    const landmarkMarkers = {};
+
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openWhatsAppDemo() {
+      scrollToSection('demo-booking');
+      const nameInput = document.getElementById('demo-name');
+      if (nameInput) {
+        setTimeout(function () {
+          nameInput.focus();
+        }, 350);
+      }
+    }
+
+    function selectCourseForDemo(trackKey) {
+      const courseMap = {
+        typing: `GCC-TBC Computer Typing (30/40/50 WPM)`,
+        shorthand: `Computer Shorthand / Stenography (60-130 WPM)`,
+        career: `Student Career Plan (10th Pass to M.Com/Masters)`
+      };
+      const courseValue = courseMap[trackKey] || courseMap.typing;
+      const courseSelect = document.getElementById('demo-course');
+      if (courseSelect) {
+        courseSelect.value = courseValue;
+      }
+      const langSelect = document.getElementById('demo-language');
+      if (langSelect) {
+        if (trackKey === 'shorthand') {
+          langSelect.value = `English Shorthand (60-130 WPM)`;
+        } else {
+          langSelect.value = `English 30 / 40 WPM`;
+        }
+      }
+      updateWhatsAppPreview();
+      scrollToSection('demo-booking');
+    }
+
+    function switchReferenceTab(tabKey) {
+      const tabs = ['pattern', 'codes', 'jan2027'];
+      for (let i = 0; i < tabs.length; i++) {
+        const key = tabs[i];
+        const btn = document.getElementById('tab-' + key);
+        const panel = document.getElementById('ref-panel-' + key);
+        const isActive = key === tabKey;
+        if (btn) {
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+        if (panel) {
+          panel.hidden = !isActive;
+        }
+      }
+    }
+
+    function filterBatches(period) {
+      activeBatchFilter = period;
+      const keys = ['all', 'morning', 'afternoon', 'evening'];
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById('filter-' + keys[i]);
+        if (btn) btn.classList.toggle('active', keys[i] === period);
+      }
+      renderBatchSlots();
+    }
+
+    function selectBatchSlot(slotId) {
+      selectedSlotId = slotId;
+      renderBatchSlots();
+    }
+
+    function renderBatchSlots() {
+      const grid = document.getElementById('batch-slots-grid');
+      const detailText = document.getElementById('batch-detail-text');
+      if (!grid) return;
+
+      const filtered = BATCH_SLOTS.filter(function (slot) {
+        return activeBatchFilter === 'all' || slot.period === activeBatchFilter;
+      });
+
+      grid.innerHTML = '';
+      for (let i = 0; i < filtered.length; i++) {
+        const slot = filtered[i];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'slot-btn' + (slot.discount ? ' discount' : '') + (slot.id === selectedSlotId ? ' selected' : '');
+        btn.setAttribute('aria-pressed', slot.id === selectedSlotId ? 'true' : 'false');
+        btn.onclick = (function (id) {
+          return function () { selectBatchSlot(id); };
+        })(slot.id);
+
+        const timeSpan = document.createElement('span');
+        timeSpan.className = 'slot-time';
+        timeSpan.textContent = slot.time;
+
+        const noteSpan = document.createElement('span');
+        noteSpan.className = 'slot-note';
+        noteSpan.textContent = slot.discount ? 'Special Discount' : slot.label;
+
+        btn.appendChild(timeSpan);
+        btn.appendChild(noteSpan);
+        grid.appendChild(btn);
+      }
+
+      const activeSlot = BATCH_SLOTS.find(function (s) { return s.id === selectedSlotId; });
+      if (detailText && activeSlot) {
+        const concessionNote = activeSlot.discount
+          ? ` — Qualifies for Special Afternoon Fee Discount (12:00 PM – 4:00 PM).`
+          : ` — Dedicated 1-hour PC practice (${activeSlot.shift}).`;
+        detailText.innerHTML = `<strong>${activeSlot.time}</strong>${concessionNote}`;
+      }
+    }
+
+    function useSelectedBatchForDemo() {
+      const activeSlot = BATCH_SLOTS.find(function (s) { return s.id === selectedSlotId; });
+      const batchSelect = document.getElementById('demo-batch');
+      if (activeSlot && batchSelect) {
+        const prefix = activeSlot.time;
+        for (let i = 0; i < batchSelect.options.length; i++) {
+          if (batchSelect.options[i].value.indexOf(prefix) === 0) {
+            batchSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      updateWhatsAppPreview();
+      scrollToSection('demo-booking');
+    }
+
+    function updateWhatsAppPreview() {
+      const nameEl = document.getElementById('demo-name');
+      const courseEl = document.getElementById('demo-course');
+      const langEl = document.getElementById('demo-language');
+      const batchEl = document.getElementById('demo-batch');
+      const stageEl = document.getElementById('demo-stage');
+      const previewEl = document.getElementById('wa-preview');
+      if (!previewEl) return;
+
+      const studentName = nameEl && nameEl.value.trim() ? nameEl.value.trim() : `[Your Name]`;
+      const course = courseEl ? courseEl.value : `GCC-TBC Computer Typing (30/40/50 WPM)`;
+      const lang = langEl ? langEl.value : `English 30 / 40 WPM`;
+      const batch = batchEl ? batchEl.value : `12:00 PM – 01:00 PM (Afternoon Discount)`;
+      const stage = stageEl ? stageEl.value : `12th Pass / HSC Student`;
+
+      previewEl.textContent =
+        `Hello Mr. Ajay Kadam (Anjali Computer Typing Institute),\n\n` +
+        `I would like to book a Free Demo session:\n` +
+        `• Student Name: ${studentName}\n` +
+        `• Qualification / Stage: ${stage}\n` +
+        `• Course: ${course}\n` +
+        `• Track / Speed: ${lang}\n` +
+        `• Preferred Batch: ${batch}\n\n` +
+        `Kindly confirm the lab slot at Sant Tukaram Nagar, Vallabhnagar. Thank you.`;
+    }
+
+    function copyTextToClipboard(text, statusElementId, successMsg) {
+      const statusEl = document.getElementById(statusElementId);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (statusEl) {
+            statusEl.classList.remove('error');
+            statusEl.textContent = successMsg;
+          }
+        }).catch(function () {
+          fallbackCopy(text, statusEl, successMsg);
+        });
+      } else {
+        fallbackCopy(text, statusEl, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, statusEl, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (statusEl) {
+          statusEl.classList.remove('error');
+          statusEl.textContent = successMsg;
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.classList.add('error');
+          statusEl.textContent = `Could not copy automatically. Please select the text above and copy it to WhatsApp +91 9730033471.`;
+        }
+      }
+    }
+
+    function copyWhatsAppMessage() {
+      const previewEl = document.getElementById('wa-preview');
+      if (!previewEl) return;
+      copyTextToClipboard(
+        previewEl.textContent,
+        'wa-status',
+        `Booking message copied — paste it into WhatsApp for +91 9730033471 (Mr. Ajay Kadam).`
+      );
+    }
+
+    function copyPhoneNumber(phone, statusId) {
+      copyTextToClipboard(
+        phone,
+        statusId,
+        `Phone number ${phone} copied to clipboard.`
+      );
+    }
+
+    function initSchematicMap() {
+      const mapEl = document.getElementById('institute-map');
+      if (!mapEl || typeof L === 'undefined') return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const primaryColor = styles.getPropertyValue('--primary').trim();
+      const outlineColor = styles.getPropertyValue('--outline').trim();
+      const secondaryColor = styles.getPropertyValue('--secondary').trim();
+      const tertiaryColor = styles.getPropertyValue('--tertiary').trim();
+      const leafColor = styles.getPropertyValue('--surface-container-low').trim();
+
+      const instituteCoords = [18.6231, 73.8152];
+      schematicMap = L.map('institute-map', {
+        center: instituteCoords,
+        zoom: 17,
+        scrollWheelZoom: false,
+        attributionControl: true
+      });
+
+      schematicMap.attributionControl.setPrefix('');
+      schematicMap.attributionControl.addAttribution('Landmark proximity schematic · Vallabhnagar, Pimpri');
+
+      // Proximity distance rings around the institute (Pattern 8 honest schematic)
+      L.circle(instituteCoords, {
+        radius: 100,
+        color: outlineColor,
+        weight: 1.5,
+        dashArray: '5 4',
+        fillColor: primaryColor,
+        fillOpacity: 0.04
+      }).addTo(schematicMap);
+
+      L.circle(instituteCoords, {
+        radius: 220,
+        color: outlineColor,
+        weight: 1,
+        dashArray: '3 5',
+        fill: false
+      }).addTo(schematicMap);
+
+      const landmarks = [
+        {
+          key: 'institute',
+          coords: [18.6231, 73.8152],
+          title: `Anjali Computer Typing Institute`,
+          detail: `3/23, 1st Floor, Above Om Trophy House, Sahayog CHS (Code: 214150272725)`,
+          color: primaryColor,
+          fill: outlineColor,
+          radius: 11
+        },
+        {
+          key: 'medical',
+          coords: [18.6233, 73.8148],
+          title: `Siddha Medical Shop`,
+          detail: `Immediate neighbour landmark on Ashok Nagari Bank Lane (~40 m)`,
+          color: tertiaryColor,
+          fill: leafColor,
+          radius: 8
+        },
+        {
+          key: 'bank',
+          coords: [18.6228, 73.8156],
+          title: `Ashok Nagari Bank Lane`,
+          detail: `Approach lane leading to Sahayog CHS`,
+          color: tertiaryColor,
+          fill: leafColor,
+          radius: 8
+        },
+        {
+          key: 'busstand',
+          coords: [18.6224, 73.8145],
+          title: `Inner Vallabhnagar Bus Stand`,
+          detail: `Short walk from bus bay into Sant Tukaram Nagar (~85 m)`,
+          color: secondaryColor,
+          fill: leafColor,
+          radius: 9
+        },
+        {
+          key: 'stn',
+          coords: [18.6242, 73.8166],
+          title: `Sant Tukaram Nagar Junction`,
+          detail: `Main Pimpri–Vallabhnagar access point (~190 m)`,
+          color: primaryColor,
+          fill: leafColor,
+          radius: 8
+        }
+      ];
+
+      // Subtle dashed proximity spokes from landmarks to institute
+      for (let i = 1; i < landmarks.length; i++) {
+        L.polyline([landmarks[i].coords, instituteCoords], {
+          color: outlineColor,
+          weight: 1.5,
+          dashArray: '4 4',
+          opacity: 0.7
+        }).addTo(schematicMap);
+      }
+
+      for (let i = 0; i < landmarks.length; i++) {
+        const lm = landmarks[i];
+        const marker = L.circleMarker(lm.coords, {
+          radius: lm.radius,
+          color: lm.color,
+          fillColor: lm.fill,
+          fillOpacity: 1,
+          weight: 3
+        }).addTo(schematicMap);
+
+        marker.bindPopup(`<strong>${lm.title}</strong><br>${lm.detail}`);
+        marker.bindTooltip(lm.title, {
+          permanent: lm.key === 'institute',
+          direction: lm.key === 'institute' ? 'top' : 'auto',
+          offset: [0, -6]
+        });
+        landmarkMarkers[lm.key] = marker;
+      }
+
+      if (landmarkMarkers.institute) {
+        landmarkMarkers.institute.openPopup();
+      }
+      schematicMap.invalidateSize();
+    }
+
+    function focusLandmark(key) {
+      const keys = ['institute', 'busstand', 'medical', 'bank', 'stn'];
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById('lm-' + keys[i]);
+        if (btn) btn.classList.toggle('active', keys[i] === key);
+      }
+      const marker = landmarkMarkers[key];
+      if (schematicMap && marker) {
+        schematicMap.panTo(marker.getLatLng(), { animate: true });
+        marker.openPopup();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderBatchSlots();
+      updateWhatsAppPreview();
+      initSchematicMap();
+    });
+  </script>
+</body>
+</html>
