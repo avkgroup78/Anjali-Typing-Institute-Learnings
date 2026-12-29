@@ -2017,5 +2017,51 @@
       initSchematicMap();
     });
   </script>
+  <!-- Floating WhatsApp Button & Popup Widget -->
+<div id="wa-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; font-family: sans-serif;">
+  <!-- Floating Button -->
+  <button onclick="toggleWaPopup()" style="background-color: #25D366; color: white; border: none; border-radius: 50px; padding: 12px 20px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 8px;">
+    💬 Chat on WhatsApp
+  </button>
+
+  <!-- Lead Capture Popup -->
+  <div id="wa-popup" style="display: none; position: absolute; bottom: 70px; right: 0; width: 300px; background: white; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); padding: 20px; box-sizing: border-box;">
+    <h3 style="margin: 0 0 8px 0; color: #075e54; font-size: 16px;">Anjali Computer Typing Institute</h3>
+    <p style="font-size: 13px; color: #555; margin: 0 0 12px 0;">Fill details to connect directly on WhatsApp:</p>
+    
+    <label style="font-size: 12px; font-weight: bold; display: block; color: #222;">Your Name:</label>
+    <input type="text" id="studentName" placeholder="Enter Full Name" style="width: 100%; padding: 8px; margin: 4px 0 10px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+
+    <label style="font-size: 12px; font-weight: bold; display: block; color: #222;">Select Course:</label>
+    <select id="courseSelect" style="width: 100%; padding: 8px; margin: 4px 0 15px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+      <option value="GCC-TBC English Typing (30/40/50 WPM)">GCC-TBC English Typing (30/40/50 WPM)</option>
+      <option value="GCC-TBC Marathi / Hindi Typing (30/40 WPM)">GCC-TBC Marathi / Hindi Typing</option>
+      <option value="Shorthand / Stenography (60-130 WPM)">Shorthand / Stenography (60–130 WPM)</option>
+      <option value="Student Career Plan (10th Pass to Masters)">Student Career Plan (10th to Masters)</option>
+    </select>
+
+    <button onclick="sendToWhatsApp()" style="width: 100%; background-color: #128C7E; color: white; border: none; padding: 10px; font-weight: bold; border-radius: 6px; cursor: pointer;">
+      Start WhatsApp Chat ➔
+    </button>
+  </div>
+</div>
+
+<script>
+  function toggleWaPopup() {
+    var popup = document.getElementById('wa-popup');
+    popup.style.display = (popup.style.display === 'none' || popup.style.display === '') ? 'block' : 'none';
+  }
+
+  function sendToWhatsApp() {
+    var name = document.getElementById('studentName').value.trim() || 'Student';
+    var course = document.getElementById('courseSelect').value;
+    var phoneNumber = "919730033471";
+
+    var rawMessage = "Hello Anjali Computer Typing Institute, I am " + name + ". I am interested in " + course + " and would like admission/demo details.";
+    var whatsappUrl = "https://wa.me" + phoneNumber + "?text=" + encodeURIComponent(rawMessage);
+
+    window.open(whatsappUrl, '_blank');
+  }
+</script>
 </body>
 </html>
